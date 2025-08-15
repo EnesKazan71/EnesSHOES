@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>EneSHOES-Sepetim</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f2f2f2;
+      margin: 0;
+      padding: 0;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: 30px auto;
+      background: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+
+    .cart-item {
+      display: flex;
+      align-items: center;
+      margin-bottom: 15px;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 10px;
+    }
+
+    .cart-item img {
+      width: 100px;
+      border-radius: 5px;
+      margin-right: 15px;
+    }
+
+    .cart-item-info {
+      flex: 1;
+    }
+
+    .cart-item-info h3 {
+      margin: 5px 0;
+    }
+
+    .price {
+      font-weight: bold;
+      color: #333;
+    }
+
+    .btn-row {
+      text-align: center;
+      margin-top: 25px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 0 10px;
+    }
+
+    #clearBtn {
+      background-color: #e74c3c;
+      color: white;
+    }
+
+    #orderBtn {
+      background-color: #2ecc71;
+      color: white;
+    }
+
+    #Homepageload {
+      background-color: aqua;
+      color: white;
+    }
+
+    #emptyMsg {
+      text-align: center;
+      font-style: italic;
+      color: gray;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+    <h1>Sepetim</h1>
+    <div id="cart-container"></div>
+
+    <div class="btn-row">
+      <button id="clearBtn">Sepeti Temizle</button>
+      <button id="orderBtn">Siparişi Tamamla</button>
+      <button id="Homepageload">AnaSayfa'ya Dön</button>
+    </div>
+  </div>
+
+  <script>
+    function loadCart() {
+      const cartItems = JSON.parse(localStorage.getItem("cart")) || [];
+      const container = document.getElementById("cart-container");
+      container.innerHTML = ""; // Boşalt
+
+      if (cartItems.length === 0) {
+        container.innerHTML = '<p id="emptyMsg">Sepet boş.</p>';
+        return;
+      }
+
+      cartItems.forEach(item => {
+        const div = document.createElement("div");
+        div.classList.add("cart-item");
+        div.innerHTML = `
+              <img src="${item.img}" alt="${item.name}">
+              <div class="cart-item-info">
+                <h3>${item.name}</h3>
+                <p class="price">${item.price} TL</p>
+              </div>
+          `;
+        container.appendChild(div);
+      });
+    }
+
+    // Temizle butonu
+    document.getElementById("clearBtn").addEventListener("click", function () {
+        localStorage.removeItem("cart");
+        loadCart();
+        alert("Sepet temizlendi.");
+
+    });
+
+    // Sipariş Tamamla
+    document.getElementById("orderBtn").addEventListener("click", function () {
+      alert("Siparişiniz alındı. (Sadece frontend)");
+      localStorage.removeItem("cart");
+      loadCart();
+    });
+    document.getElementById("Homepageload").addEventListener("click", function () {
+      window.location.href = "index.html";  // anasayfanın html dosyası neyse onu yaz
+    });
+
+    // Sayfa açıldığında yükle
+    loadCart();
+  </script>
+</body>
+
+</html>

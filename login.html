@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Giriş Yap / Kayıt Ol</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      font-family: Arial, sans-serif;
+      background: #f5f5f5;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: white;
+      width: 380px;
+      padding: 30px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+    h1{
+        text-align: center;
+        font-size: 20px;
+        color: aqua;
+    }
+    h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    label {
+      display: block;
+      margin: 8px 0 4px;
+      font-weight: bold;
+    }
+    input {
+      width: 100%;
+      padding: 9px;
+      margin-bottom: 15px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    button {
+      width: 100%;
+      background: #007bff;
+      border: none;
+      color: white;
+      padding: 10px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 16px;
+    }
+    button:hover {
+      background: #0056b3;
+    }
+    .toggle {
+      text-align: center;
+      margin-top: 10px;
+    }
+    .toggle2{
+        text-align: center;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+    .toggle2 a {
+      color: #007bff;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .toggle a {
+      color: #007bff;
+      cursor: pointer;
+    }
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Login Form -->
+  <form id="loginForm" action="/api/auth/login" method="post">
+    <h1>EneSHOES'a Hoşgeldiniz</h1>
+    <h2>Giriş Yap</h2>
+    <label for="email-login">Email</label>
+    <input type="email" name="email" id="email-login" required>
+
+    <label for="password-login">Şifre</label>
+    <input type="password" name="password" id="password-login" required>
+
+    <button type="submit">Giriş Yap</button>
+
+    <div class="toggle">
+      Hesabın yok mu? 
+      <a onclick="showRegister()">Kayıt Ol</a>
+    </div>
+    <div class="toggle2">
+      Hesap Oluşturmak İstemiyor Musunuz? 
+      <a href="index.html">AnaSayfa'ya Dön</a>
+    </div>
+  </form>
+
+  <!-- Register Form -->
+  <form id="registerForm" action="/api/auth/register" method="post" class="hidden">
+    <h1>EneSHOES'a Hoşgeldiniz</h1>
+    <h2>Hesap Oluştur</h2>
+    <label for="name">Ad Soyad</label>
+    <input type="text" name="name" id="name" required>
+
+    <label for="email-reg">Email</label>
+    <input type="email" name="email" id="email-reg" required>
+
+    <label for="password-reg">Şifre</label>
+    <input type="password" name="password" id="password-reg" required>
+
+    <label for="confirm">Şifre Tekrar</label>
+    <input type="password" name="confirmPassword" id="confirm" required>
+
+    <button type="submit">Kayıt Ol</button>
+
+    <div class="toggle">
+      Zaten hesabın var mı? 
+      <a onclick="showLogin()">Giriş Yap</a>
+    </div>
+    <div class="toggle2">
+      Hesap Oluşturmak İstemiyor Musunuz? 
+      <a href="index.html">AnaSayfa'ya Dön</a>
+    </div>
+  </form>
+
+</div>
+
+<script>
+  // Basit toggle fonksiyonları
+  function showRegister() {
+    document.getElementById('loginForm').classList.add('hidden');
+    document.getElementById('registerForm').classList.remove('hidden');
+  }
+
+  function showLogin() {
+    document.getElementById('registerForm').classList.add('hidden');
+    document.getElementById('loginForm').classList.remove('hidden');
+  }
+</script>
+
+</body>
+</html>
